@@ -1,0 +1,18 @@
+# Add project dependencies here, then rebuild with docker compose up -d --build.
+# These ranges follow the RAG notebook setup; the image records the resolved
+# versions in /opt/requirements.resolved.txt.
+jupyterlab>=4.4,<5
+ipykernel>=6.29,<8
+
+# HAM10000 analysis and dataset splitting
+pandas>=3,<4
+matplotlib>=3.10,<4
+Pillow>=12,<14
+scikit-learn>=1.8,<2
+
+# GPU-accelerated gradient boosting for the Linux NVIDIA container
+xgboost-cu12==3.5.0
+
+# Compatible PyTorch and Torchvision releases for the Linux NVIDIA container
+torch==2.10.0
+torchvision==0.25.0

@@ -1,0 +1,25 @@
+name: advanced-ai-coursework
+
+services:
+  notebook:
+    build:
+      context: .
+      args:
+        PYTHON_VERSION: "3.14"
+        APP_UID: "${APP_UID:-1000}"
+        APP_GID: "${APP_GID:-1000}"
+    init: true
+    gpus: all
+    shm_size: "1gb"
+    ports:
+      - "127.0.0.1:${JUPYTER_PORT:-8889}:8888"
+    volumes:
+      - ./src:/workspace/src
+      - ./data:/workspace/data
+      - ./results:/workspace/results
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8888/login', timeout=5)"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s

@@ -1,0 +1,3 @@
+Rule,Threshold,Sensitivity (Malignant),Specificity (Benign),Melanoma detection rate,Missed melanomas,False negatives,False positives,Total misclassification cost,ROC-AUC
+Reference,0.5,0.7684210526315789,0.8563467492260062,0.6880733944954128,68,88,232,1112,0.9018021834772691
+Validation threshold,0.1142664145,0.9289473684210526,0.6588235294117647,0.9174311926605505,18,27,551,821,0.9018021834772691

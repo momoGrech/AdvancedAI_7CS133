@@ -1,0 +1,4 @@
+# Only dependency inputs are needed in the image. Source and data are mounted.
+**
+!Dockerfile
+!requirements.txt
